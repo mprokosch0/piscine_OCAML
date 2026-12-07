@@ -9,12 +9,14 @@ let crossover (lst1 : 'a list) (lst2 : 'a list) =
   let rec pick2 (c : 'a) (lst2 : 'a list) =
     match lst2 with
     | [] -> false
-    | a :: r -> (if a = c then true else pick2 c r) in
+    | a :: r when a = c -> true
+    | a :: r ->  pick2 c r in
 
   let rec pick1 (res : 'a list) (lst1 : 'a list) =
     match lst1 with
     | [] -> rev res
-    | a :: r -> (if (pick2 a lst2) then pick1 (a :: res) r else pick1 res r) in
+    | a :: r when (pick2 a lst2) -> pick1 (a :: res) r
+    | a :: r -> pick1 res r in
   
   pick1 [] lst1
 
