@@ -91,4 +91,82 @@ module Value =
         invalid_arg "There is no previous value to T2"
   end
 
-type t
+type t = (Value.t * Color.t)
+
+let newCard (v : Value.t) (c : Color.t) : t =
+  (v, c)
+
+let allSpades = List.map (fun (x) -> (x, Color.Spade)) Value.all
+let allHearts = List.map (fun (x) -> (x, Color.Heart)) Value.all
+let allDiamonds = List.map (fun (x) -> (x, Color.Diamond)) Value.all
+let allClubs = List.map (fun (x) -> (x, Color.Club)) Value.all
+let all = List.concat [allSpades; allHearts; allDiamonds; allClubs]
+
+let getValue (elem : t) : Value.t =
+  let (a, b) = elem in
+  a
+
+let getColor (elem : t) : Color.t =
+  let (a, b) = elem in
+  b
+
+let toString (elem : t) : string =
+	let (a, b) = elem in
+	Printf.sprintf "%s%s" (Value.toString a) (Color.toString b)
+
+let toStringVerbose (elem : t) : string =
+	let (a, b) = elem in
+	Printf.sprintf "Card(%s, %s)" (Value.toStringVerbose a) (Color.toStringVerbose b)
+
+let compare (a : t) (b : t) : int =
+  let (x, c) = a in
+  let (y, c) = b in
+  let diff = (Value.toInt x) - (Value.toInt y) in
+  if diff < 0 then
+    -1
+  else if diff = 0 then
+    0
+  else
+    1
+
+let max (a : t) (b : t) : t =
+  let (x, c) = a in
+  let (y, c) = b in
+  if (Value.toInt x) >= (Value.toInt y) then
+    a
+  else
+    b
+
+let min (a : t) (b : t) : t =
+  let (x, c) = a in
+  let (y, c) = b in
+  if (Value.toInt x) <= (Value.toInt y) then
+    a
+  else
+    b
+
+let best (lst : t list) : t =
+  if List.is_empty lst then
+    invalid_arg "Best: list cannot be empty"
+  else
+    List.fold_left max (newCard Value.T2 Color.Spade) lst
+
+let isOf (elem : t) (col : Color.t) : bool =
+  let (v, c) = elem in
+  c = col
+
+let isSpade (elem : t) : bool =
+  let (v, c) = elem in
+  c = Color.Spade
+
+let isHeart (elem : t) : bool =
+  let (v, c) = elem in
+  c = Color.Heart
+
+let isDiamond (elem : t) : bool =
+  let (v, c) = elem in
+  c = Color.Diamond
+
+let isClub (elem : t) : bool =
+  let (v, c) = elem in
+  c = Color.Club
