@@ -4,6 +4,7 @@ let rec drawAll (deck : Deck.t) =
   drawAll deck
 
 let () =
+  Random.self_init ();
   let dck = Deck.newDeck () in
   List.iter (fun x -> Printf.printf "%s " x) (Deck.toStringList dck);
   print_newline ();
